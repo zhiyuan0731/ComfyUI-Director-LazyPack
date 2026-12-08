@@ -1,0 +1,2631 @@
+{
+  "id": "suite-8-rtx5080-4k-video-vsr-dlss-fg",
+  "revision": 0,
+  "last_node_id": 29,
+  "last_link_id": 41,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        -2540.0,
+        -520.0
+      ],
+      "size": [
+        540.0,
+        660.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "title": "★ 8视频超清：英伟达 RTX 4K 超分 + DLSS 48/60fps 补帧指南",
+      "color": "#2b3b2b",
+      "bgcolor": "#1d281d",
+      "widgets_values": [
+        "## ★ 8视频超清：英伟达 RTX 4K 硬件超分 + DLSS 2倍光学补帧 (48/60fps)\n> 直接调用您 `RTX 5080` 的 **NVIDIA RTX Video Super Resolution (`ULTRA`)** 与 **RTX DLSS Frame Generation (`HIGH`)** 硬件单元！\n> 把 `4 / 5 / 6 / 7` 生成好的视频拖进 `①` 号节点，**几秒钟内无损升至 2K/4K 超清 + 48fps/60fps 丝滑高帧率，且原声 100% 严丝合缝同步！**\n\n### 三大开关自由组合\n1. **默认极速无损模式（金色 `②` 号 AI 修复开关保持关闭）**：\n   - **0% 改脸风险、极速硬件直出**！只跑英伟达 RTX 硬件超分去模糊 + DLSS 光学补帧。\n2. **DLSS 光学补帧开关（右侧 `★ 第3棒：DLSS 补帧开关 & 音画同步锁`）**：\n   - 默认 `enable_dlss_frame_gen = 开启`（`multiplier = 2`）：`24帧 → 48帧` / `30帧 → 60帧`，自动将成片帧率乘 2，**绝不变慢动作、绝不音画脱节**！想保持原帧率只需关掉此开关。\n3. **重度模糊老视频拯救（开启金色 `②` 号开关）**：先按 `③ 正向词` 与 `④ 负面提示词` 自动分段 AI 修复细节，再送入英伟达 RTX 4K + DLSS 补帧！\n"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "UNETLoader",
+      "pos": [
+        -1350.0,
+        10.0
+      ],
+      "size": [
+        440.0,
+        96.0
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "UNet名称",
+          "widget": {
+            "name": "unet_name"
+          }
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "数据类型",
+          "widget": {
+            "name": "weight_dtype"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ],
+          "localized_name": "模型"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "title": "1. 加载 MiniMax H3 主模型",
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [
+        -1350.0,
+        150.0
+      ],
+      "size": [
+        440.0,
+        118.0
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "CLIP名称",
+          "widget": {
+            "name": "clip_name"
+          }
+        },
+        {
+          "name": "type",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "类型",
+          "widget": {
+            "name": "type"
+          }
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "设备",
+          "shape": 7,
+          "widget": {
+            "name": "device"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            12
+          ],
+          "localized_name": "CLIP"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "title": "2. 加载 Qwen3-VL 文本视觉编码器",
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        -1350.0,
+        310.0
+      ],
+      "size": [
+        440.0,
+        64.0
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "vae名称",
+          "widget": {
+            "name": "vae_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            10
+          ],
+          "localized_name": "VAE"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "title": "3. 加载视频 VAE (本地 int8)",
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [
+        -1350.0,
+        420.0
+      ],
+      "size": [
+        440.0,
+        64.0
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "vae名称",
+          "widget": {
+            "name": "vae_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            11
+          ],
+          "localized_name": "VAE"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "title": "4. 加载音频 VAE",
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    {
+      "id": 6,
+      "type": "MiniMaxH3SigmaShift",
+      "pos": [
+        -1350.0,
+        530.0
+      ],
+      "size": [
+        380.0,
+        92.0
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "name": "shift_video",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "shift_video"
+          }
+        },
+        {
+          "name": "shift_audio",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "shift_audio"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3SigmaShift"
+      },
+      "title": "动静流偏移 (shift_video=12.5)",
+      "widgets_values": [
+        12.5,
+        3.0
+      ],
+      "widgets_values_named": {
+        "shift_video": 12.5,
+        "shift_audio": 3.0
+      }
+    },
+    {
+      "id": 7,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -1940.0,
+        740.0
+      ],
+      "size": [
+        500.0,
+        210.0
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "title": "④ 【负面提示词】防伪影变形/防闪烁噪点（开启上方②号AI修复时生效）",
+      "color": "#4a2328",
+      "bgcolor": "#33181b",
+      "widgets_values": [
+        "画面模糊，涂抹失真，压缩块马赛克，背景水波纹伪影，五官变形漂移，闪烁跳帧，残影重影，过曝偏色，字幕，文字，水印，台标，LOGO，噪点颗粒。\nAudio: 刺耳电流声，爆音破音，底噪杂音。"
+      ],
+      "widgets_values_named": {
+        "value": "画面模糊，涂抹失真，压缩块马赛克，背景水波纹伪影，五官变形漂移，闪烁跳帧，残影重影，过曝偏色，字幕，文字，水印，台标，LOGO，噪点颗粒。\nAudio: 刺耳电流声，爆音破音，底噪杂音。"
+      }
+    },
+    {
+      "id": 8,
+      "type": "BasicScheduler",
+      "pos": [
+        -1350.0,
+        965.0
+      ],
+      "size": [
+        440.0,
+        118.0
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 6,
+          "localized_name": "模型"
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "调度器",
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "localized_name": "步数",
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": null,
+          "localized_name": "降噪",
+          "widget": {
+            "name": "denoise"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            8
+          ],
+          "localized_name": "Sigmas"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicScheduler"
+      },
+      "title": "二采防波纹调度（beta, 3步, denoise=0.2）",
+      "widgets_values": [
+        "beta",
+        3,
+        0.2
+      ],
+      "widgets_values_named": {
+        "scheduler": "beta",
+        "steps": 3,
+        "denoise": 0.2
+      }
+    },
+    {
+      "id": 9,
+      "type": "MiniMaxLowVRAMAttention",
+      "pos": [
+        -850.0,
+        10.0
+      ],
+      "size": [
+        380.0,
+        68.0
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "head_chunks",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "head_chunks"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxLowVRAMAttention"
+      },
+      "title": "KJ无损省显存：注意力分块",
+      "widgets_values": [
+        4
+      ],
+      "widgets_values_named": {
+        "head_chunks": 4
+      }
+    },
+    {
+      "id": 10,
+      "type": "MiniMaxChunkFeedForward",
+      "pos": [
+        -850.0,
+        120.0
+      ],
+      "size": [
+        380.0,
+        92.0
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "name": "chunks",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "chunks"
+          }
+        },
+        {
+          "name": "seq_threshold",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seq_threshold"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxChunkFeedForward"
+      },
+      "title": "KJ无损省显存：FFN前馈分块",
+      "widgets_values": [
+        2,
+        4096
+      ],
+      "widgets_values_named": {
+        "chunks": 2,
+        "seq_threshold": 4096
+      }
+    },
+    {
+      "id": 11,
+      "type": "BlockSparseAttention",
+      "pos": [
+        -850.0,
+        255.0
+      ],
+      "size": [
+        380.0,
+        230.0
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        },
+        {
+          "name": "selection",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "selection"
+          }
+        },
+        {
+          "name": "selection.tau",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "selection.tau"
+          }
+        },
+        {
+          "name": "start_percent",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "start_percent"
+          }
+        },
+        {
+          "name": "end_percent",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "end_percent"
+          }
+        },
+        {
+          "name": "dense_blocks",
+          "type": "STRING",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "dense_blocks"
+          }
+        },
+        {
+          "name": "min_tokens",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "min_tokens"
+          }
+        },
+        {
+          "name": "extra_tokens",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "extra_tokens"
+          }
+        },
+        {
+          "name": "sink_conditioning",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "sink_conditioning"
+          }
+        },
+        {
+          "name": "verbose",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "verbose"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BlockSparseAttention"
+      },
+      "showAdvanced": true,
+      "title": "RTX 5080 Sol-Attn 稀疏加速（首尾层与末步全稠密防波纹）",
+      "widgets_values": [
+        "sol-attn",
+        1.0,
+        0.2,
+        0.85,
+        "0, 1, 48, 49",
+        12288,
+        256,
+        "exact_kv_and_rows",
+        false
+      ],
+      "widgets_values_named": {
+        "selection": "sol-attn",
+        "selection.tau": 1.0,
+        "start_percent": 0.2,
+        "end_percent": 0.85,
+        "dense_blocks": "0, 1, 48, 49",
+        "min_tokens": 12288,
+        "extra_tokens": 256,
+        "sink_conditioning": "exact_kv_and_rows",
+        "verbose": false
+      }
+    },
+    {
+      "id": 12,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -850.0,
+        545.0
+      ],
+      "size": [
+        420.0,
+        92.0
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5,
+          "localized_name": "模型"
+        },
+        {
+          "name": "lora_name",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "LoRA名称",
+          "widget": {
+            "name": "lora_name"
+          }
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "link": null,
+          "localized_name": "模型强度",
+          "widget": {
+            "name": "strength_model"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            6,
+            7,
+            9
+          ],
+          "localized_name": "模型"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "title": "一采/二采共享：4步 PDD Turbo LoRA (强度 1.0 · 保收敛免重载)",
+      "widgets_values": [
+        "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+        1.0
+      ],
+      "widgets_values_named": {
+        "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+        "strength_model": 1.0
+      }
+    },
+    {
+      "id": 13,
+      "type": "MiniMaxH3DirectorRefine",
+      "pos": [
+        -850.0,
+        700.0
+      ],
+      "size": [
+        420.0,
+        460.0
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "refine_model",
+          "type": "MODEL",
+          "link": 7,
+          "shape": 7
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 8,
+          "shape": 7
+        },
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "mode"
+          }
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upscale_method"
+          }
+        },
+        {
+          "name": "latent_upscale_model",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "latent_upscale_model"
+          }
+        },
+        {
+          "name": "sampler",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "sampler"
+          }
+        },
+        {
+          "name": "passes",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "passes"
+          }
+        },
+        {
+          "name": "seed_mode",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "seed_mode"
+          }
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "aspect_ratio"
+          }
+        },
+        {
+          "name": "megapixels",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "megapixels"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "skip_fl2v",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "skip_fl2v"
+          }
+        },
+        {
+          "name": "confirm_first_pass",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "confirm_first_pass"
+          }
+        },
+        {
+          "name": "enable_latent_chunking",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "enable_latent_chunking"
+          }
+        },
+        {
+          "name": "enable_tiling",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "enable_tiling"
+          }
+        },
+        {
+          "name": "tile_count",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "tile_count"
+          }
+        },
+        {
+          "name": "tile_overlap",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "tile_overlap"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "refine_cfg",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "refine_cfg"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "refine",
+          "type": "MMX_DIR_REFINE",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorRefine"
+      },
+      "title": "5. 3D 等比超分 (~1.17MP) + 防波纹超清二采 (refine_cfg=1.25)",
+      "widgets_values": [
+        "upscale",
+        "h3_latent",
+        "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+        "euler",
+        1,
+        "offset",
+        0,
+        "randomize",
+        "跟随导演台",
+        1.17,
+        960,
+        1280,
+        false,
+        false,
+        true,
+        false,
+        2,
+        128,
+        1.25
+      ],
+      "widgets_values_named": {
+        "mode": "upscale",
+        "upscale_method": "h3_latent",
+        "latent_upscale_model": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+        "sampler": "euler",
+        "passes": 1,
+        "seed_mode": "offset",
+        "seed": 0,
+        "control_after_generate": "randomize",
+        "aspect_ratio": "跟随导演台",
+        "megapixels": 1.17,
+        "width": 960,
+        "height": 1280,
+        "skip_fl2v": false,
+        "confirm_first_pass": false,
+        "enable_latent_chunking": true,
+        "enable_tiling": false,
+        "tile_count": 2,
+        "tile_overlap": 128,
+        "refine_cfg": 1.25
+      }
+    },
+    {
+      "id": 14,
+      "type": "MiniMaxH3Director",
+      "pos": [
+        -270.0,
+        10.0
+      ],
+      "size": [
+        1080.0,
+        1060.0
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 9
+        },
+        {
+          "name": "video_vae",
+          "type": "VAE",
+          "link": 10
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 11
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 12
+        },
+        {
+          "name": "i2v_groups",
+          "type": "MMX_DIR_GROUP",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "r2v_groups",
+          "type": "MMX_DIR_GROUP",
+          "link": 29,
+          "shape": 7
+        },
+        {
+          "name": "semantic_bridge",
+          "type": "MMX_DIR_SEMANTIC_BRIDGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "selflift",
+          "type": "MMX_DIR_SELFLIFT",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "refine",
+          "type": "MMX_DIR_REFINE",
+          "link": 13,
+          "shape": 7
+        },
+        {
+          "name": "face_refine",
+          "type": "MMX_DIR_FACE_REFINE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "vsr",
+          "type": "MMX_DIR_VSR",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "negative_prompt",
+          "type": "STRING",
+          "link": 14,
+          "shape": 7
+        },
+        {
+          "name": "task_type",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "task_type"
+          }
+        },
+        {
+          "name": "global_prompt",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "global_prompt"
+          }
+        },
+        {
+          "name": "bd_grp_sample",
+          "type": "BDGROUP",
+          "link": null,
+          "widget": {
+            "name": "bd_grp_sample"
+          }
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "cfg"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "frame_rate"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "ref_max_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "ref_max_size"
+          }
+        },
+        {
+          "name": "total_frames",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "total_frames"
+          }
+        },
+        {
+          "name": "timeline_data",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "timeline_data"
+          }
+        },
+        {
+          "name": "bd_grp_advanced",
+          "type": "BDGROUP",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "bd_grp_advanced"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "sampler",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "sampler"
+          }
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "shift_video",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "shift_video"
+          }
+        },
+        {
+          "name": "shift_audio",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "shift_audio"
+          }
+        },
+        {
+          "name": "bd_grp_perf",
+          "type": "BDGROUP",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "bd_grp_perf"
+          }
+        },
+        {
+          "name": "clear_vram_between_segments",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "clear_vram_between_segments"
+          }
+        },
+        {
+          "name": "clear_vram_before_refine",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "clear_vram_before_refine"
+          }
+        },
+        {
+          "name": "clear_vram_before_face_refine",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "clear_vram_before_face_refine"
+          }
+        },
+        {
+          "name": "cache_frames_codec",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "cache_frames_codec"
+          }
+        },
+        {
+          "name": "export_source_images",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "export_source_images"
+          }
+        },
+        {
+          "name": "export_pre_face_refine",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "export_pre_face_refine"
+          }
+        },
+        {
+          "name": "cache_name",
+          "type": "STRING",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "cache_name"
+          }
+        },
+        {
+          "name": "clear_vram_before_decode",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "clear_vram_before_decode"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            16
+          ],
+          "shape": 6
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [],
+          "shape": 6
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            18
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "source_images",
+          "type": "IMAGE",
+          "links": [],
+          "shape": 6
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "images_pre_refine",
+          "type": "IMAGE",
+          "links": [],
+          "shape": 6
+        },
+        {
+          "name": "images_pre_face_refine",
+          "type": "IMAGE",
+          "links": [],
+          "shape": 6
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3Director"
+      },
+      "title": "可选 AI 视频精修支路（左②开关关闭时自动休眠零耗时！）",
+      "widgets_values": [
+        "r2v — 参考主体生视频(Reference to Video)",
+        "严格忠实于源视频 <Video 1> 的人物五官长相、表情动作、服饰细节与环境光影进行超高清画质增强修复，消除模糊噪点与压缩伪影，五官眉眼、发丝与肢体边缘全程锐利清晰自然，严禁篡改人物身份与构图。",
+        "采样设置",
+        1.15,
+        20261205,
+        "randomize",
+        24.0,
+        768,
+        768,
+        768,
+        141,
+        "{\"version\": 5, \"editMode\": \"segment\", \"timelineMode\": \"prompt_batch\", \"totalFrames\": 141, \"frameRate\": 24.0, \"width\": 576, \"height\": 768, \"refMaxSize\": 768, \"liveTaePreview\": true, \"output\": {\"mode\": \"long_edge\", \"longEdge\": 768, \"width\": 576, \"height\": 768, \"maxExportFrames\": 0, \"exportMode\": \"all\", \"audioMode\": \"generate\", \"continuityEnabled\": true, \"continuityOverlapFrames\": 22}, \"videoClips\": [], \"video\": {\"fileName\": \"\", \"videoFile\": \"\", \"subfolder\": \"\", \"type\": \"input\", \"frames\": [], \"frameMap\": []}, \"global\": {\"taskType\": \"r2v — 参考主体生视频(Reference to Video)\", \"prompt\": \"严格忠实于源视频 <Video 1> 的人物五官长相、表情动作、服饰细节与环境光影进行超高清画质增强修复，消除模糊噪点与压缩伪影，五官眉眼、发丝与肢体边缘全程锐利清晰自然，严禁篡改人物身份与构图。\", \"refs\": []}, \"segments\": [], \"gen\": {\"defaultFrameCount\": 141}, \"runSelectEnabled\": false, \"runSelection\": []}",
+        "高级采样",
+        6,
+        "euler",
+        "simple",
+        12.5,
+        3.0,
+        false,
+        false,
+        "性能",
+        true,
+        false,
+        false,
+        "raw",
+        "suite_08_rtx_ai_restore",
+        true,
+        ""
+      ],
+      "widgets_values_named": {
+        "task_type": "r2v — 参考主体生视频(Reference to Video)",
+        "global_prompt": "严格忠实于源视频 <Video 1> 的人物五官长相、表情动作、服饰细节与环境光影进行超高清画质增强修复，消除模糊噪点与压缩伪影，五官眉眼、发丝与肢体边缘全程锐利清晰自然，严禁篡改人物身份与构图。",
+        "bd_grp_sample": "采样设置",
+        "cfg": 1.15,
+        "seed": 20261205,
+        "control_after_generate": "randomize",
+        "frame_rate": 24.0,
+        "width": 768,
+        "height": 768,
+        "ref_max_size": 768,
+        "total_frames": 141,
+        "timeline_data": "{\"version\": 5, \"editMode\": \"segment\", \"timelineMode\": \"prompt_batch\", \"totalFrames\": 141, \"frameRate\": 24.0, \"width\": 576, \"height\": 768, \"refMaxSize\": 768, \"liveTaePreview\": true, \"output\": {\"mode\": \"long_edge\", \"longEdge\": 768, \"width\": 576, \"height\": 768, \"maxExportFrames\": 0, \"exportMode\": \"all\", \"audioMode\": \"generate\", \"continuityEnabled\": true, \"continuityOverlapFrames\": 22}, \"videoClips\": [], \"video\": {\"fileName\": \"\", \"videoFile\": \"\", \"subfolder\": \"\", \"type\": \"input\", \"frames\": [], \"frameMap\": []}, \"global\": {\"taskType\": \"r2v — 参考主体生视频(Reference to Video)\", \"prompt\": \"严格忠实于源视频 <Video 1> 的人物五官长相、表情动作、服饰细节与环境光影进行超高清画质增强修复，消除模糊噪点与压缩伪影，五官眉眼、发丝与肢体边缘全程锐利清晰自然，严禁篡改人物身份与构图。\", \"refs\": []}, \"segments\": [], \"gen\": {\"defaultFrameCount\": 141}, \"runSelectEnabled\": false, \"runSelection\": []}",
+        "bd_grp_advanced": "高级采样",
+        "steps": 6,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "shift_video": 12.5,
+        "shift_audio": 3.0,
+        "export_source_images": false,
+        "export_pre_face_refine": false,
+        "bd_grp_perf": "性能",
+        "clear_vram_between_segments": true,
+        "clear_vram_before_refine": false,
+        "clear_vram_before_face_refine": false,
+        "cache_frames_codec": "raw",
+        "cache_name": "suite_08_rtx_ai_restore",
+        "clear_vram_before_decode": true,
+        "minimax_director_ui": ""
+      }
+    },
+    {
+      "id": 16,
+      "type": "CreateVideo",
+      "pos": [
+        1560.0,
+        -340.0
+      ],
+      "size": [
+        280.0,
+        174.0
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 40,
+          "localized_name": "图像"
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 36,
+          "localized_name": "音频",
+          "shape": 7
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": 41,
+          "localized_name": "帧率",
+          "widget": {
+            "name": "fps"
+          }
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "bit_depth",
+          "shape": 7,
+          "widget": {
+            "name": "bit_depth"
+          }
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "color_space",
+          "shape": 7,
+          "widget": {
+            "name": "color_space"
+          }
+        },
+        {
+          "name": "chroma_subsampling",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "chroma_subsampling",
+          "shape": 7,
+          "widget": {
+            "name": "chroma_subsampling"
+          }
+        },
+        {
+          "name": "codec",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "codec",
+          "shape": 7,
+          "widget": {
+            "name": "codec"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            19
+          ],
+          "localized_name": "视频"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "title": "合成 RTX 4K 高刷画面 + 100% 同步无损原声",
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 17,
+      "type": "SaveVideo",
+      "pos": [
+        1880.0,
+        -340.0
+      ],
+      "size": [
+        600.0,
+        320.0
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 19,
+          "localized_name": "视频"
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "localized_name": "文件名前缀",
+          "widget": {
+            "name": "filename_prefix"
+          }
+        },
+        {
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "localized_name": "格式",
+          "widget": {
+            "name": "format"
+          }
+        },
+        {
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "localized_name": "编解码器",
+          "widget": {
+            "name": "format.codec"
+          }
+        },
+        {
+          "name": "codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "localized_name": "编码器",
+          "shape": 7,
+          "widget": {
+            "name": "codec"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "localized_name": "video"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "title": "★ 8视频超清：英伟达 RTX 4K + DLSS 高帧率最终成片",
+      "widgets_values": [
+        "video/8_RTX_4K_DLSS_Final",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/8_RTX_4K_DLSS_Final",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 20,
+      "type": "LoadVideo",
+      "pos": [
+        -2540.0,
+        200.0
+      ],
+      "size": [
+        340.0,
+        260.0
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "file",
+          "type": "COMBO",
+          "widget": {
+            "name": "file"
+          },
+          "link": null
+        },
+        {
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "title": "① 上传待超清放大 / DLSS 补帧的视频（支持任意长度！）",
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "color": "#2b3a4a",
+      "bgcolor": "#1c2632",
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "file": "dance_ref_seg1_6.6s.mp4",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 21,
+      "type": "GetVideoComponents",
+      "pos": [
+        -2540.0,
+        520.0
+      ],
+      "size": [
+        260.0,
+        130.0
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            25,
+            31
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            28,
+            32
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            33
+          ]
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "links": []
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "links": []
+        }
+      ],
+      "title": "无损提取源视频画面序列、原声与原始帧率",
+      "properties": {
+        "Node name for S&R": "GetVideoComponents"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 22,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [
+        -2540.0,
+        710.0
+      ],
+      "size": [
+        280.0,
+        110.0
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 25
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "upscale_method"
+          },
+          "link": null
+        },
+        {
+          "name": "megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "megapixels"
+          },
+          "link": null
+        },
+        {
+          "name": "resolution_steps",
+          "type": "INT",
+          "widget": {
+            "name": "resolution_steps"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "title": "可选AI支路参考尺寸规整 (0.42MP)",
+      "properties": {
+        "Node name for S&R": "ImageScaleToTotalPixels"
+      },
+      "widgets_values": [
+        "area",
+        0.42,
+        32
+      ],
+      "widgets_values_named": {
+        "upscale_method": "area",
+        "megapixels": 0.42,
+        "resolution_steps": 32
+      }
+    },
+    {
+      "id": 26,
+      "type": "RTXVideoAISwitch",
+      "pos": [
+        -1940.0,
+        -50.0
+      ],
+      "size": [
+        520.0,
+        190.0
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "raw_images",
+          "type": "IMAGE",
+          "link": 31
+        },
+        {
+          "name": "raw_fps",
+          "type": "FLOAT",
+          "link": 33
+        },
+        {
+          "name": "raw_audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 32
+        },
+        {
+          "name": "ai_images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "name": "ai_fps",
+          "shape": 7,
+          "type": "FLOAT",
+          "link": 18
+        },
+        {
+          "name": "ai_audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 30
+        },
+        {
+          "name": "enable_ai_restore",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "enable_ai_restore"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            34
+          ]
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            35
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            36
+          ]
+        }
+      ],
+      "title": "② 【可选AI重绘修复开关】默认关闭=纯英伟达RTX硬件极速无损4K+补帧！",
+      "properties": {
+        "Node name for S&R": "RTXVideoAISwitch"
+      },
+      "color": "#5c4318",
+      "bgcolor": "#3b2a0f",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "enable_ai_restore": false
+      }
+    },
+    {
+      "id": 25,
+      "type": "MiniMaxH3AutoDurationR2V",
+      "pos": [
+        -1940.0,
+        190.0
+      ],
+      "size": [
+        520.0,
+        500.0
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_list",
+          "shape": 7,
+          "type": "MMX_IMAGE_LIST",
+          "link": null
+        },
+        {
+          "name": "video_list",
+          "shape": 7,
+          "type": "MMX_VIDEO_LIST",
+          "link": null
+        },
+        {
+          "name": "ref_video_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 26
+        },
+        {
+          "name": "ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 28
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "multi_video_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "multi_video_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "duration_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "duration_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "target_total_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_total_sec"
+          },
+          "link": null
+        },
+        {
+          "name": "max_seg_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_seg_sec"
+          },
+          "link": null
+        },
+        {
+          "name": "ref_image_size",
+          "type": "COMBO",
+          "widget": {
+            "name": "ref_image_size"
+          },
+          "link": null
+        },
+        {
+          "name": "seg2_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "seg2_prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "seg3_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "seg3_prompt"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "groups",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            29
+          ]
+        },
+        {
+          "name": "synced_audio",
+          "type": "AUDIO",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "title": "③ 【正向提示词】可选 AI 视频修复指令（开启上方②号开关时自动跑满全片）",
+      "properties": {
+        "Node name for S&R": "MiniMaxH3AutoDurationR2V"
+      },
+      "color": "#1f472a",
+      "bgcolor": "#142e1b",
+      "widgets_values": [
+        "严格忠实于源视频 <Video 1> 的人物五官长相、表情动作、服饰细节与环境光影进行超高清画质增强修复，消除模糊噪点与压缩伪影，五官眉眼、发丝与肢体边缘全程锐利清晰自然，严禁篡改人物身份与构图。",
+        "多段视频按顺序接力串联",
+        "自动跑满整条参考视频全长",
+        10.0,
+        5.9,
+        "max",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "prompt": "严格忠实于源视频 <Video 1> 的人物五官长相、表情动作、服饰细节与环境光影进行超高清画质增强修复，消除模糊噪点与压缩伪影，五官眉眼、发丝与肢体边缘全程锐利清晰自然，严禁篡改人物身份与构图。",
+        "multi_video_mode": "多段视频按顺序接力串联",
+        "duration_mode": "自动跑满整条参考视频全长",
+        "target_total_sec": 10.0,
+        "max_seg_sec": 5.9,
+        "ref_image_size": "max",
+        "seg2_prompt": "",
+        "seg3_prompt": ""
+      }
+    },
+    {
+      "id": 27,
+      "type": "RTXVideoSuperResolution",
+      "pos": [
+        -60.0,
+        -380.0
+      ],
+      "size": [
+        480.0,
+        220.0
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 34
+        },
+        {
+          "name": "resize_type",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "resize_type"
+          },
+          "link": null
+        },
+        {
+          "name": "resize_type.scale",
+          "type": "FLOAT",
+          "widget": {
+            "name": "resize_type.scale"
+          },
+          "link": null
+        },
+        {
+          "name": "quality",
+          "type": "COMBO",
+          "widget": {
+            "name": "quality"
+          },
+          "link": null
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        },
+        {
+          "name": "image_encoding",
+          "type": "COMBO",
+          "widget": {
+            "name": "image_encoding"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upscaled_images",
+          "type": "IMAGE",
+          "links": [
+            37,
+            38
+          ]
+        }
+      ],
+      "title": "★ 第1棒：英伟达 RTX Video Super Resolution 硬件超分去模糊（2.0倍 ULTRA 升4K）",
+      "properties": {
+        "Node name for S&R": "RTXVideoSuperResolution"
+      },
+      "color": "#1f4e3d",
+      "bgcolor": "#123025",
+      "widgets_values": [
+        "scale by multiplier",
+        2.0,
+        "ULTRA",
+        1.0,
+        "8-bit RGB"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale by multiplier",
+        "resize_type.scale": 2.0,
+        "quality": "ULTRA",
+        "strength": 1.0,
+        "image_encoding": "8-bit RGB"
+      }
+    },
+    {
+      "id": 28,
+      "type": "RTXVideoFrameGeneration",
+      "pos": [
+        460.0,
+        -380.0
+      ],
+      "size": [
+        480.0,
+        240.0
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 38
+        },
+        {
+          "name": "generation_type",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "generation_type"
+          },
+          "link": null
+        },
+        {
+          "name": "generation_type.multiplier",
+          "type": "INT",
+          "widget": {
+            "name": "generation_type.multiplier"
+          },
+          "link": null
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "mode"
+          },
+          "link": null
+        },
+        {
+          "name": "automatic_shot_change_detection",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "automatic_shot_change_detection"
+          },
+          "link": null
+        },
+        {
+          "name": "shot_change",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "shot_change"
+          },
+          "link": null
+        },
+        {
+          "name": "image_encoding",
+          "type": "COMBO",
+          "widget": {
+            "name": "image_encoding"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "interpolated_images",
+          "type": "IMAGE",
+          "links": [
+            39
+          ]
+        }
+      ],
+      "title": "★ 第2棒：英伟达 RTX DLSS 光学帧生成（默认 2倍 HIGH 档：24帧→48帧 / 30帧→60帧）",
+      "properties": {
+        "Node name for S&R": "RTXVideoFrameGeneration"
+      },
+      "color": "#1f4e3d",
+      "bgcolor": "#123025",
+      "widgets_values": [
+        "frame rate multiplier",
+        2,
+        "HIGH",
+        true,
+        false,
+        "8-bit RGB"
+      ],
+      "widgets_values_named": {
+        "generation_type": "frame rate multiplier",
+        "generation_type.multiplier": 2,
+        "mode": "HIGH",
+        "automatic_shot_change_detection": true,
+        "shot_change": false,
+        "image_encoding": "8-bit RGB"
+      }
+    },
+    {
+      "id": 29,
+      "type": "RTXFrameGenAudioSync",
+      "pos": [
+        980.0,
+        -380.0
+      ],
+      "size": [
+        520.0,
+        165.0
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "base_images",
+          "type": "IMAGE",
+          "link": 37
+        },
+        {
+          "name": "source_fps",
+          "type": "FLOAT",
+          "link": 35
+        },
+        {
+          "name": "dlss_images",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 39
+        },
+        {
+          "name": "enable_dlss_frame_gen",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "enable_dlss_frame_gen"
+          },
+          "link": null
+        },
+        {
+          "name": "multiplier",
+          "type": "INT",
+          "widget": {
+            "name": "multiplier"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            40
+          ]
+        },
+        {
+          "name": "synced_fps",
+          "type": "FLOAT",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "title": "★ 第3棒：【DLSS 补帧开关 & 音画同步锁】开启=双倍高刷且原声同步；关闭=保持原帧率",
+      "properties": {
+        "Node name for S&R": "RTXFrameGenAudioSync"
+      },
+      "color": "#5c4318",
+      "bgcolor": "#3b2a0f",
+      "widgets_values": [
+        true,
+        2
+      ],
+      "widgets_values_named": {
+        "enable_dlss_frame_gen": true,
+        "multiplier": 2
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      9,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      9,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      10,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      11,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      6,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      12,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      12,
+      0,
+      13,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      8,
+      0,
+      13,
+      1,
+      "SIGMAS"
+    ],
+    [
+      9,
+      12,
+      0,
+      14,
+      0,
+      "MODEL"
+    ],
+    [
+      10,
+      4,
+      0,
+      14,
+      1,
+      "VAE"
+    ],
+    [
+      11,
+      5,
+      0,
+      14,
+      2,
+      "VAE"
+    ],
+    [
+      12,
+      3,
+      0,
+      14,
+      3,
+      "CLIP"
+    ],
+    [
+      13,
+      13,
+      0,
+      14,
+      8,
+      "MMX_DIR_REFINE"
+    ],
+    [
+      14,
+      7,
+      0,
+      14,
+      12,
+      "STRING"
+    ],
+    [
+      19,
+      16,
+      0,
+      17,
+      0,
+      "VIDEO"
+    ],
+    [
+      24,
+      20,
+      0,
+      21,
+      0,
+      "VIDEO"
+    ],
+    [
+      25,
+      21,
+      0,
+      22,
+      0,
+      "IMAGE"
+    ],
+    [
+      26,
+      22,
+      0,
+      25,
+      2,
+      "IMAGE"
+    ],
+    [
+      28,
+      21,
+      1,
+      25,
+      3,
+      "AUDIO"
+    ],
+    [
+      29,
+      25,
+      0,
+      14,
+      5,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      30,
+      25,
+      1,
+      26,
+      5,
+      "AUDIO"
+    ],
+    [
+      16,
+      14,
+      0,
+      26,
+      3,
+      "IMAGE"
+    ],
+    [
+      18,
+      14,
+      2,
+      26,
+      4,
+      "FLOAT"
+    ],
+    [
+      31,
+      21,
+      0,
+      26,
+      0,
+      "IMAGE"
+    ],
+    [
+      32,
+      21,
+      1,
+      26,
+      2,
+      "AUDIO"
+    ],
+    [
+      33,
+      21,
+      2,
+      26,
+      1,
+      "FLOAT"
+    ],
+    [
+      34,
+      26,
+      0,
+      27,
+      0,
+      "IMAGE"
+    ],
+    [
+      35,
+      26,
+      1,
+      29,
+      1,
+      "FLOAT"
+    ],
+    [
+      36,
+      26,
+      2,
+      16,
+      1,
+      "AUDIO"
+    ],
+    [
+      37,
+      27,
+      0,
+      29,
+      0,
+      "IMAGE"
+    ],
+    [
+      38,
+      27,
+      0,
+      28,
+      0,
+      "IMAGE"
+    ],
+    [
+      39,
+      28,
+      0,
+      29,
+      2,
+      "IMAGE"
+    ],
+    [
+      40,
+      29,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      41,
+      29,
+      1,
+      16,
+      2,
+      "FLOAT"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "【第1步：上传视频 + 可选AI修复开关 + 正/负面提示词】",
+      "bounding": [
+        -2570,
+        -120,
+        1180,
+        1110
+      ],
+      "color": "#2a5b3f",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "【英伟达 RTX 5080 硬件 4K 超分 + DLSS 2倍光学补帧 (48/60fps) + 音画同步核心区】",
+      "bounding": [
+        -90,
+        -450,
+        2600,
+        460
+      ],
+      "color": "#1d5c47",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.48,
+      "offset": [
+        2200,
+        560
+      ]
+    }
+  },
+  "version": 0.4
+}

@@ -1,0 +1,1116 @@
+{
+  "id": "suite-3-rtx5080-4k-image-upscale",
+  "revision": 0,
+  "last_node_id": 15,
+  "last_link_id": 18,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        -1180.0,
+        -480.0
+      ],
+      "size": [
+        540.0,
+        920.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "★ 3图片超清：英伟达 RTX 5080 硬件 4K 放大指南",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "color": "#1d3b34",
+      "bgcolor": "#132622",
+      "widgets_values": [
+        "## ★ 3图片超清：英伟达 RTX 5080 硬件 4K 放大 & AI 细节修复\n> 调用您 `RTX 5080` 显卡内置的 **NVIDIA RTX Video/Image Super Resolution (`ULTRA` 最高档 Tensor Core 硬件超分去噪去模糊)**，毫秒级出图、**0% 改脸风险**！\n\n### 两种超清模式一键切换（看金色 `②` 号开关）\n1. **【默认推荐 · 开关关闭】纯英伟达 RTX 硬件无损 4K 超分（< 1 秒极速出图！）**：\n   - 完全不跑扩散大模型，100% 忠实原图五官与色调，直接用英伟达硬件 Tensor Core 消除噪点/压缩块/轻微模糊并放大 **2.0 倍至 4.0 倍（4K/8K）**！\n   - 在中间绿色 **「英伟达 RTX Super Resolution」** 节点可调：`resize_type.scale`（`2.0` = 宽高翻倍像素4倍；`4.0` = 极限8K）或 `quality`（`ULTRA` 超分放大 / `DEBLUR_ULTRA` 原尺寸去模糊 / `DENOISE_ULTRA` 原尺寸降噪）。\n2. **【重度糊图拯救 · 把金色 `②` 号开关拨到右边开启】先 Qwen-2.1 AI 补细节 → 再英伟达 RTX 升 4K**：\n   - 针对极低分辨率老照片/马赛克网图：先调用满血 `Qwen-Image-2.1 BF16` 按正/负面提示词重建睫毛发丝与衣服纹理，再送入英伟达 RTX 硬件超分直冲 4K！\n"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        -580.0,
+        -480.0
+      ],
+      "size": [
+        380.0,
+        380.0
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "COMBO",
+          "widget": {
+            "name": "image"
+          },
+          "link": null
+        },
+        {
+          "name": "upload",
+          "type": "IMAGEUPLOAD",
+          "widget": {
+            "name": "upload"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "① 上传待超清放大的原图（支持任意尺寸人像/风景/老照片）",
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "color": "#2b3a4a",
+      "bgcolor": "#1c2632",
+      "widgets_values": [
+        "",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "dance_target_blue_denim_smile.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 3,
+      "type": "ComfySwitchNode",
+      "pos": [
+        -580.0,
+        -45.0
+      ],
+      "size": [
+        500.0,
+        118.0
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "on_false",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 1
+        },
+        {
+          "name": "on_true",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 14
+        },
+        {
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "title": "② 【一键开关】先用 Qwen-2.1 AI 补细节？（默认关闭=纯英伟达RTX毫秒级无损升4K！）",
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "color": "#5c4318",
+      "bgcolor": "#3b2a0f",
+      "widgets_values": [
+        false
+      ],
+      "widgets_values_named": {
+        "switch": false
+      }
+    },
+    {
+      "id": 4,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -580.0,
+        120.0
+      ],
+      "size": [
+        500.0,
+        175.0
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "title": "③ 【正向提示词】AI 补细节指令（开启上方②号开关时生效）",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "color": "#1f472a",
+      "bgcolor": "#142e1b",
+      "widgets_values": [
+        "对 <image1> 进行超高清摄影级画质无损修复，消除模糊、噪点与压缩伪影，清晰还原真实细腻的五官眉眼、发丝与衣物织物纹理；严格保持 <image1> 原有的人物长相、年轻自然肤质、表情动作、相机色调与背景完全不变。"
+      ],
+      "widgets_values_named": {
+        "value": "对 <image1> 进行超高清摄影级画质无损修复，消除模糊、噪点与压缩伪影，清晰还原真实细腻的五官眉眼、发丝与衣物织物纹理；严格保持 <image1> 原有的人物长相、年轻自然肤质、表情动作、相机色调与背景完全不变。"
+      }
+    },
+    {
+      "id": 5,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -580.0,
+        345.0
+      ],
+      "size": [
+        500.0,
+        165.0
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "④ 【负面提示词】防塑料假脸/防显老/防噪点伪影（CFG=1.5 生效）",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "color": "#4a2328",
+      "bgcolor": "#33181b",
+      "widgets_values": [
+        "模糊，失焦，马赛克，JPG压缩伪影，噪点颗粒，涂抹感，AI塑料假脸，显老皱纹，深法令纹，油腻高反差HDR滤镜，五官变形，改脸换人，文字水印LOGO"
+      ],
+      "widgets_values_named": {
+        "value": "模糊，失焦，马赛克，JPG压缩伪影，噪点颗粒，涂抹感，AI塑料假脸，显老皱纹，深法令纹，油腻高反差HDR滤镜，五官变形，改脸换人，文字水印LOGO"
+      }
+    },
+    {
+      "id": 6,
+      "type": "RTXVideoSuperResolution",
+      "pos": [
+        40.0,
+        -480.0
+      ],
+      "size": [
+        480.0,
+        220.0
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "name": "resize_type",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "widget": {
+            "name": "resize_type"
+          },
+          "link": null
+        },
+        {
+          "name": "resize_type.scale",
+          "type": "FLOAT",
+          "widget": {
+            "name": "resize_type.scale"
+          },
+          "link": null
+        },
+        {
+          "name": "quality",
+          "type": "COMBO",
+          "widget": {
+            "name": "quality"
+          },
+          "link": null
+        },
+        {
+          "name": "strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "strength"
+          },
+          "link": null
+        },
+        {
+          "name": "image_encoding",
+          "type": "COMBO",
+          "widget": {
+            "name": "image_encoding"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upscaled_images",
+          "type": "IMAGE",
+          "links": [
+            16,
+            17
+          ]
+        }
+      ],
+      "title": "★ 英伟达 RTX 5080 硬件超分去模糊（默认 2.0倍 ULTRA 升4K · 最高 4.0倍 8K！）",
+      "properties": {
+        "Node name for S&R": "RTXVideoSuperResolution"
+      },
+      "color": "#1f4e3d",
+      "bgcolor": "#123025",
+      "widgets_values": [
+        "scale by multiplier",
+        2.0,
+        "ULTRA",
+        1.0,
+        "8-bit RGB"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale by multiplier",
+        "resize_type.scale": 2.0,
+        "quality": "ULTRA",
+        "strength": 1.0,
+        "image_encoding": "8-bit RGB"
+      }
+    },
+    {
+      "id": 7,
+      "type": "SaveImage",
+      "pos": [
+        600.0,
+        -480.0
+      ],
+      "size": [
+        560.0,
+        740.0
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "★ 3图片超清：英伟达 RTX 4K 超分最终成片",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "3_RTX_4K_Upscale/RTX_4K"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "3_RTX_4K_Upscale/RTX_4K"
+      }
+    },
+    {
+      "id": 8,
+      "type": "ImageCompare",
+      "pos": [
+        1200.0,
+        -480.0
+      ],
+      "size": [
+        560.0,
+        740.0
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_a",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 3
+        },
+        {
+          "name": "image_b",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 17
+        },
+        {
+          "name": "compare_view",
+          "type": "IMAGE_COMPARE",
+          "widget": {
+            "name": "compare_view"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "左右拖动滑块 1:1 对比（左：放大前原图 | 右：英伟达 RTX 4K 超清成片）",
+      "properties": {
+        "Node name for S&R": "ImageCompare"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "compare_view": ""
+      }
+    },
+    {
+      "id": 9,
+      "type": "UNETLoader",
+      "pos": [
+        40.0,
+        80.0
+      ],
+      "size": [
+        420.0,
+        90.0
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "可选AI精修：加载 Qwen-Image-2.1 满血 BF16（开关关闭时不占显存）",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "qwen_image_2.1_bf16.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "qwen_image_2.1_bf16.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 10,
+      "type": "QwenImage21Cache",
+      "pos": [
+        40.0,
+        210.0
+      ],
+      "size": [
+        420.0,
+        92.0
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        },
+        {
+          "name": "dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "可选AI精修：原图前缀 KV 锁（保五官防改脸）",
+      "properties": {
+        "Node name for S&R": "QwenImage21Cache"
+      },
+      "widgets_values": [
+        "auto",
+        "default"
+      ],
+      "widgets_values_named": {
+        "device": "auto",
+        "dtype": "default"
+      }
+    },
+    {
+      "id": 11,
+      "type": "CLIPLoader",
+      "pos": [
+        40.0,
+        340.0
+      ],
+      "size": [
+        420.0,
+        118.0
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "shape": 7,
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "可选AI精修：Qwen3-VL 8B 编码器",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_8b_int8_convrot.safetensors",
+        "qwen_image",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      }
+    },
+    {
+      "id": 12,
+      "type": "VAELoader",
+      "pos": [
+        40.0,
+        495.0
+      ],
+      "size": [
+        420.0,
+        64.0
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            9,
+            10
+          ]
+        }
+      ],
+      "title": "可选AI精修：Qwen-Image-2.1 BF16 VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_2.1_vae_bf16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+      }
+    },
+    {
+      "id": 13,
+      "type": "TextEncodeQwenImage21",
+      "pos": [
+        500.0,
+        330.0
+      ],
+      "size": [
+        440.0,
+        320.0
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 8
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 9
+        },
+        {
+          "label": "image_1",
+          "name": "images.image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "label": "image_2",
+          "name": "images.image_2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "image_3",
+          "name": "images.image_3",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 4
+        },
+        {
+          "name": "negative_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "negative_prompt"
+          },
+          "link": 5
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            11
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            12
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "title": "可选AI精修：1280超清特征重建编码",
+      "properties": {
+        "Node name for S&R": "TextEncodeQwenImage21"
+      },
+      "widgets_values": [
+        "",
+        "",
+        1280
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "negative_prompt": "",
+        "resolution": 1280
+      }
+    },
+    {
+      "id": 14,
+      "type": "KSampler",
+      "pos": [
+        980.0,
+        330.0
+      ],
+      "size": [
+        320.0,
+        260.0
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 11
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 12
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 13
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "title": "可选AI精修采样器（CFG=1.5）",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        20261205,
+        "randomize",
+        28,
+        1.5,
+        "euler",
+        "simple",
+        1.0
+      ],
+      "widgets_values_named": {
+        "seed": 20261205,
+        "control_after_generate": "randomize",
+        "steps": 28,
+        "cfg": 1.5,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    {
+      "id": 15,
+      "type": "VAEDecode",
+      "pos": [
+        1340.0,
+        350.0
+      ],
+      "size": [
+        240.0,
+        64.0
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 18
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "解码 AI 精修图 -> 送入 RTX 升4K",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      13,
+      2,
+      "IMAGE"
+    ],
+    [
+      3,
+      2,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      4,
+      0,
+      13,
+      5,
+      "STRING"
+    ],
+    [
+      5,
+      5,
+      0,
+      13,
+      6,
+      "STRING"
+    ],
+    [
+      6,
+      9,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      10,
+      0,
+      14,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      11,
+      0,
+      13,
+      0,
+      "CLIP"
+    ],
+    [
+      9,
+      12,
+      0,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      10,
+      12,
+      0,
+      15,
+      1,
+      "VAE"
+    ],
+    [
+      11,
+      13,
+      0,
+      14,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      12,
+      13,
+      1,
+      14,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      13,
+      13,
+      2,
+      14,
+      3,
+      "LATENT"
+    ],
+    [
+      14,
+      15,
+      0,
+      3,
+      1,
+      "IMAGE"
+    ],
+    [
+      15,
+      3,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      6,
+      0,
+      7,
+      0,
+      "IMAGE"
+    ],
+    [
+      17,
+      6,
+      0,
+      8,
+      1,
+      "IMAGE"
+    ],
+    [
+      18,
+      14,
+      0,
+      15,
+      0,
+      "LATENT"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "【第1步：传图 + 一键选“纯英伟达RTX硬件4K”或“AI补细节+RTX4K” + 正负提示词】",
+      "bounding": [
+        -610,
+        -550,
+        560,
+        1090
+      ],
+      "color": "#2a5b3f",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "【英伟达 RTX 5080 Tensor Core 硬件 4K/8K 超分核心区】",
+      "bounding": [
+        10,
+        -550,
+        540,
+        320
+      ],
+      "color": "#1d5c47",
+      "font_size": 22,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "【可选 Qwen-2.1 满血 BF16 细节精修支路（左②开关关闭时自动休眠零耗时）】",
+      "bounding": [
+        10,
+        10,
+        1600,
+        670
+      ],
+      "color": "#3d3356",
+      "font_size": 20,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.58,
+      "offset": [
+        1220,
+        560
+      ]
+    }
+  },
+  "version": 0.4
+}

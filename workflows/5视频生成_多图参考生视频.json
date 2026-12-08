@@ -1,0 +1,2230 @@
+{
+  "id": "suite-5-video-smart-gallery-3view",
+  "revision": 0,
+  "last_node_id": 25,
+  "last_link_id": 30,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        -2560.0,
+        -520.0
+      ],
+      "size": [
+        520.0,
+        640.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "title": "★ 5视频生成：智能多图(1~9张三维照) + 多视频(0~3段无损原声)",
+      "color": "#2b3b2b",
+      "bgcolor": "#1d281d",
+      "widgets_values": [
+        "## ★ 5视频生成：自由上传人物三维多角度照片(1~9张) + 参考视频(0~3段)\n### 画布极简两张智能上传卡，全程 100% 锁定照片人物 + 无损保留参考视频原声（绝不读提示词！）：\n1. **【只传人物三维/多角度照片直接生视频（不传视频！）】**\n   - 在 **`① 智能多图上传卡`** 点 **`+ 批量多选上传图片`**，一次选中同一个人的 **正面、左/右侧面、全身/背面** 等任意张照片（1~9张均可）！\n   - 在 **`② 智能多视频上传卡`** 下拉选 **`0 段（不传视频 · 纯图片生视频）`**（视频框会自动收起），在右侧 `③` 填好总秒数与动作描述即可出片！\n2. **【多角度锁脸 + 1~3段参考视频学动作（自动无损提取原视频配乐）】**\n   - 在 `② 智能多视频上传卡` 上传 `1~3 段` 动作参考视频：系统会自动提取并无损直通原视频配乐，全程锁死照片主角绝不切人、绝不朗读歌词或提示词！\n"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "UNETLoader",
+      "pos": [
+        -1350.0,
+        10.0
+      ],
+      "size": [
+        440.0,
+        96.0
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "UNet名称",
+          "widget": {
+            "name": "unet_name"
+          }
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "数据类型",
+          "widget": {
+            "name": "weight_dtype"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ],
+          "localized_name": "模型"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "title": "1. 加载 MiniMax H3 主模型",
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [
+        -1350.0,
+        150.0
+      ],
+      "size": [
+        440.0,
+        118.0
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "CLIP名称",
+          "widget": {
+            "name": "clip_name"
+          }
+        },
+        {
+          "name": "type",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "类型",
+          "widget": {
+            "name": "type"
+          }
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "设备",
+          "shape": 7,
+          "widget": {
+            "name": "device"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            12
+          ],
+          "localized_name": "CLIP"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "title": "2. 加载 Qwen3-VL 文本视觉编码器",
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      }
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        -1350.0,
+        310.0
+      ],
+      "size": [
+        440.0,
+        64.0
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "vae名称",
+          "widget": {
+            "name": "vae_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            10
+          ],
+          "localized_name": "VAE"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "title": "3. 加载视频 VAE (本地 int8)",
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      }
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [
+        -1350.0,
+        420.0
+      ],
+      "size": [
+        440.0,
+        64.0
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "vae名称",
+          "widget": {
+            "name": "vae_name"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            11
+          ],
+          "localized_name": "VAE"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "title": "4. 加载音频 VAE",
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      }
+    },
+    {
+      "id": 6,
+      "type": "MiniMaxH3SigmaShift",
+      "pos": [
+        -1350.0,
+        530.0
+      ],
+      "size": [
+        380.0,
+        92.0
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 4
+        },
+        {
+          "name": "shift_video",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "shift_video"
+          }
+        },
+        {
+          "name": "shift_audio",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "shift_audio"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3SigmaShift"
+      },
+      "title": "动静流偏移 (shift_video=14.0)",
+      "widgets_values": [
+        14.0,
+        3.0
+      ],
+      "widgets_values_named": {
+        "shift_video": 14.0,
+        "shift_audio": 3.0
+      }
+    },
+    {
+      "id": 7,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -1980.0,
+        680.0
+      ],
+      "size": [
+        520.0,
+        200.0
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "title": "⑤ 【负面提示词】防中途换人切镜头/防闭眼/防糊脸糊手（全程生效）",
+      "color": "#4a2328",
+      "bgcolor": "#33181b",
+      "widgets_values": [
+        "切镜头，转场切换，场景突变，中途换人，变成参考视频里的人，出现第二个角色，画面模糊，五官模糊崩坏，脸部变形漂移，闭眼眯眼，手臂模糊，手掌模糊，手指粘连残缺，多手多指，肢体扭曲穿模，动作残影，挥手拖影，重影鬼影，背景水波纹伪影，背景果冻扭曲，动物毛发特征，卡通比例，双人乱入，字幕，文字，水印，抖音图标，点赞图标，台标，LOGO，黑边，噪点。"
+      ],
+      "widgets_values_named": {
+        "value": "切镜头，转场切换，场景突变，中途换人，变成参考视频里的人，出现第二个角色，画面模糊，五官模糊崩坏，脸部变形漂移，闭眼眯眼，手臂模糊，手掌模糊，手指粘连残缺，多手多指，肢体扭曲穿模，动作残影，挥手拖影，重影鬼影，背景水波纹伪影，背景果冻扭曲，动物毛发特征，卡通比例，双人乱入，字幕，文字，水印，抖音图标，点赞图标，台标，LOGO，黑边，噪点。"
+      }
+    },
+    {
+      "id": 8,
+      "type": "BasicScheduler",
+      "pos": [
+        -1350.0,
+        965.0
+      ],
+      "size": [
+        440.0,
+        118.0
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 6,
+          "localized_name": "模型"
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "调度器",
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "localized_name": "步数",
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "link": null,
+          "localized_name": "降噪",
+          "widget": {
+            "name": "denoise"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            8
+          ],
+          "localized_name": "Sigmas"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicScheduler"
+      },
+      "title": "二采防波纹调度（beta, 3步, denoise=0.2）",
+      "widgets_values": [
+        "beta",
+        3,
+        0.2
+      ],
+      "widgets_values_named": {
+        "scheduler": "beta",
+        "steps": 3,
+        "denoise": 0.2
+      }
+    },
+    {
+      "id": 9,
+      "type": "MiniMaxLowVRAMAttention",
+      "pos": [
+        -850.0,
+        10.0
+      ],
+      "size": [
+        380.0,
+        68.0
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "head_chunks",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "head_chunks"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxLowVRAMAttention"
+      },
+      "title": "KJ无损省显存：注意力分块",
+      "widgets_values": [
+        4
+      ],
+      "widgets_values_named": {
+        "head_chunks": 4
+      }
+    },
+    {
+      "id": 10,
+      "type": "MiniMaxChunkFeedForward",
+      "pos": [
+        -850.0,
+        120.0
+      ],
+      "size": [
+        380.0,
+        92.0
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        },
+        {
+          "name": "chunks",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "chunks"
+          }
+        },
+        {
+          "name": "seq_threshold",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seq_threshold"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxChunkFeedForward"
+      },
+      "title": "KJ无损省显存：FFN前馈分块",
+      "widgets_values": [
+        2,
+        4096
+      ],
+      "widgets_values_named": {
+        "chunks": 2,
+        "seq_threshold": 4096
+      }
+    },
+    {
+      "id": 11,
+      "type": "BlockSparseAttention",
+      "pos": [
+        -850.0,
+        255.0
+      ],
+      "size": [
+        380.0,
+        230.0
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        },
+        {
+          "name": "selection",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "widget": {
+            "name": "selection"
+          }
+        },
+        {
+          "name": "selection.tau",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "selection.tau"
+          }
+        },
+        {
+          "name": "start_percent",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "start_percent"
+          }
+        },
+        {
+          "name": "end_percent",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "end_percent"
+          }
+        },
+        {
+          "name": "dense_blocks",
+          "type": "STRING",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "dense_blocks"
+          }
+        },
+        {
+          "name": "min_tokens",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "min_tokens"
+          }
+        },
+        {
+          "name": "extra_tokens",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "extra_tokens"
+          }
+        },
+        {
+          "name": "sink_conditioning",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "sink_conditioning"
+          }
+        },
+        {
+          "name": "verbose",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "verbose"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BlockSparseAttention"
+      },
+      "showAdvanced": true,
+      "title": "RTX 5080 Sol-Attn 稀疏加速（首尾层与末步全稠密防波纹）",
+      "widgets_values": [
+        "sol-attn",
+        1.0,
+        0.2,
+        0.85,
+        "0, 1, 48, 49",
+        12288,
+        256,
+        "exact_kv_and_rows",
+        false
+      ],
+      "widgets_values_named": {
+        "selection": "sol-attn",
+        "selection.tau": 1.0,
+        "start_percent": 0.2,
+        "end_percent": 0.85,
+        "dense_blocks": "0, 1, 48, 49",
+        "min_tokens": 12288,
+        "extra_tokens": 256,
+        "sink_conditioning": "exact_kv_and_rows",
+        "verbose": false
+      }
+    },
+    {
+      "id": 12,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -850.0,
+        545.0
+      ],
+      "size": [
+        420.0,
+        92.0
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5,
+          "localized_name": "模型"
+        },
+        {
+          "name": "lora_name",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "LoRA名称",
+          "widget": {
+            "name": "lora_name"
+          }
+        },
+        {
+          "name": "strength_model",
+          "type": "FLOAT",
+          "link": null,
+          "localized_name": "模型强度",
+          "widget": {
+            "name": "strength_model"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            6,
+            7,
+            9
+          ],
+          "localized_name": "模型"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "title": "一采/二采共享：4步 PDD Turbo LoRA (强度 1.0 · 保收敛免重载)",
+      "widgets_values": [
+        "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+        1.0
+      ],
+      "widgets_values_named": {
+        "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+        "strength_model": 1.0
+      }
+    },
+    {
+      "id": 13,
+      "type": "MiniMaxH3DirectorRefine",
+      "pos": [
+        -850.0,
+        700.0
+      ],
+      "size": [
+        420.0,
+        460.0
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "refine_model",
+          "type": "MODEL",
+          "link": 7,
+          "shape": 7
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 8,
+          "shape": 7
+        },
+        {
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "mode",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "mode"
+          }
+        },
+        {
+          "name": "upscale_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "upscale_method"
+          }
+        },
+        {
+          "name": "latent_upscale_model",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "latent_upscale_model"
+          }
+        },
+        {
+          "name": "sampler",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "sampler"
+          }
+        },
+        {
+          "name": "passes",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "passes"
+          }
+        },
+        {
+          "name": "seed_mode",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "seed_mode"
+          }
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "aspect_ratio"
+          }
+        },
+        {
+          "name": "megapixels",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "megapixels"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "skip_fl2v",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "skip_fl2v"
+          }
+        },
+        {
+          "name": "confirm_first_pass",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "confirm_first_pass"
+          }
+        },
+        {
+          "name": "enable_latent_chunking",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "enable_latent_chunking"
+          }
+        },
+        {
+          "name": "enable_tiling",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "enable_tiling"
+          }
+        },
+        {
+          "name": "tile_count",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "tile_count"
+          }
+        },
+        {
+          "name": "tile_overlap",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "tile_overlap"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "refine_cfg",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "refine_cfg"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "refine",
+          "type": "MMX_DIR_REFINE",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3DirectorRefine"
+      },
+      "title": "5. 3D 等比超分 (~1.17MP) + 防波纹超清二采 (refine_cfg=1.25)",
+      "widgets_values": [
+        "upscale",
+        "h3_latent",
+        "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+        "euler",
+        1,
+        "offset",
+        0,
+        "randomize",
+        "跟随导演台",
+        1.17,
+        960,
+        1280,
+        false,
+        false,
+        true,
+        false,
+        2,
+        128,
+        1.25
+      ],
+      "widgets_values_named": {
+        "mode": "upscale",
+        "upscale_method": "h3_latent",
+        "latent_upscale_model": "minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+        "sampler": "euler",
+        "passes": 1,
+        "seed_mode": "offset",
+        "seed": 0,
+        "control_after_generate": "randomize",
+        "aspect_ratio": "跟随导演台",
+        "megapixels": 1.17,
+        "width": 960,
+        "height": 1280,
+        "skip_fl2v": false,
+        "confirm_first_pass": false,
+        "enable_latent_chunking": true,
+        "enable_tiling": false,
+        "tile_count": 2,
+        "tile_overlap": 128,
+        "refine_cfg": 1.25
+      }
+    },
+    {
+      "id": 14,
+      "type": "MiniMaxH3Director",
+      "pos": [
+        -270.0,
+        10.0
+      ],
+      "size": [
+        1080.0,
+        1060.0
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 9
+        },
+        {
+          "name": "video_vae",
+          "type": "VAE",
+          "link": 10
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 11
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 12
+        },
+        {
+          "name": "i2v_groups",
+          "type": "MMX_DIR_GROUP",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "r2v_groups",
+          "type": "MMX_DIR_GROUP",
+          "link": 29,
+          "shape": 7
+        },
+        {
+          "name": "semantic_bridge",
+          "type": "MMX_DIR_SEMANTIC_BRIDGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "selflift",
+          "type": "MMX_DIR_SELFLIFT",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "refine",
+          "type": "MMX_DIR_REFINE",
+          "link": 13,
+          "shape": 7
+        },
+        {
+          "name": "face_refine",
+          "type": "MMX_DIR_FACE_REFINE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "vsr",
+          "type": "MMX_DIR_VSR",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "negative_prompt",
+          "type": "STRING",
+          "link": 14,
+          "shape": 7
+        },
+        {
+          "name": "task_type",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "task_type"
+          }
+        },
+        {
+          "name": "global_prompt",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "global_prompt"
+          }
+        },
+        {
+          "name": "bd_grp_sample",
+          "type": "BDGROUP",
+          "link": null,
+          "widget": {
+            "name": "bd_grp_sample"
+          }
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "cfg"
+          }
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "name": "frame_rate",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "frame_rate"
+          }
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "height"
+          }
+        },
+        {
+          "name": "ref_max_size",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "ref_max_size"
+          }
+        },
+        {
+          "name": "total_frames",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "total_frames"
+          }
+        },
+        {
+          "name": "timeline_data",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "timeline_data"
+          }
+        },
+        {
+          "name": "bd_grp_advanced",
+          "type": "BDGROUP",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "bd_grp_advanced"
+          }
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "steps"
+          }
+        },
+        {
+          "name": "sampler",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "sampler"
+          }
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "scheduler"
+          }
+        },
+        {
+          "name": "shift_video",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "shift_video"
+          }
+        },
+        {
+          "name": "shift_audio",
+          "type": "FLOAT",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "shift_audio"
+          }
+        },
+        {
+          "name": "bd_grp_perf",
+          "type": "BDGROUP",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "bd_grp_perf"
+          }
+        },
+        {
+          "name": "clear_vram_between_segments",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "clear_vram_between_segments"
+          }
+        },
+        {
+          "name": "clear_vram_before_refine",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "clear_vram_before_refine"
+          }
+        },
+        {
+          "name": "clear_vram_before_face_refine",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "clear_vram_before_face_refine"
+          }
+        },
+        {
+          "name": "cache_frames_codec",
+          "type": "COMBO",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "cache_frames_codec"
+          }
+        },
+        {
+          "name": "export_source_images",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "export_source_images"
+          }
+        },
+        {
+          "name": "export_pre_face_refine",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "export_pre_face_refine"
+          }
+        },
+        {
+          "name": "cache_name",
+          "type": "STRING",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "cache_name"
+          }
+        },
+        {
+          "name": "clear_vram_before_decode",
+          "type": "BOOLEAN",
+          "link": null,
+          "shape": 7,
+          "widget": {
+            "name": "clear_vram_before_decode"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            16
+          ],
+          "shape": 6
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [],
+          "shape": 6
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "links": [
+            18
+          ]
+        },
+        {
+          "name": "frame_count",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "source_images",
+          "type": "IMAGE",
+          "links": [],
+          "shape": 6
+        },
+        {
+          "name": "report",
+          "type": "STRING",
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "images_pre_refine",
+          "type": "IMAGE",
+          "links": [],
+          "shape": 6
+        },
+        {
+          "name": "images_pre_face_refine",
+          "type": "IMAGE",
+          "links": [],
+          "shape": 6
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3Director"
+      },
+      "title": "MiniMax H3 导演台主控（1~9张多视角全程锁脸 + 0~3段视频无损原声 + 二采超清）",
+      "widgets_values": [
+        "r2v — 参考主体生视频(Reference to Video)",
+        "一镜到底固定机位高清实拍视频，全程严禁切镜头、严禁切换场景或中途换人。<Picture 1> 中的唯一主角始终站在 <Picture 1> 原有的真实环境背景中，双眼自然睁开清亮有神、面带轻松自然微笑看向镜头，全程严格保持 <Picture 1> 中人物的真实五官脸型、发型、年轻肤质、服饰穿搭与身后原有环境 100% 不变；该主角在原地跟随节拍自然流畅地跳出与 <Video 1> 完全一致的手势变化、手臂摆动与身体律动舞蹈动作，完全忽略 <Video 1> 中的原有人物外貌、服装与背景。",
+        "采样设置",
+        1.15,
+        20261206,
+        "randomize",
+        24.0,
+        768,
+        768,
+        768,
+        141,
+        "{\"version\": 5, \"editMode\": \"segment\", \"timelineMode\": \"prompt_batch\", \"totalFrames\": 141, \"frameRate\": 24.0, \"width\": 576, \"height\": 768, \"refMaxSize\": 768, \"liveTaePreview\": true, \"output\": {\"mode\": \"long_edge\", \"longEdge\": 768, \"width\": 576, \"height\": 768, \"maxExportFrames\": 0, \"exportMode\": \"all\", \"audioMode\": \"mute\", \"continuityEnabled\": true, \"continuityOverlapFrames\": 22}, \"videoClips\": [], \"video\": {\"fileName\": \"\", \"videoFile\": \"\", \"subfolder\": \"\", \"type\": \"input\", \"frames\": [], \"frameMap\": []}, \"global\": {\"taskType\": \"r2v — 参考主体生视频(Reference to Video)\", \"prompt\": \"一镜到底固定机位高清实拍视频，全程严禁切镜头、严禁切换场景或中途换人。<Picture 1> 中的唯一主角始终站在 <Picture 1> 原有的真实环境背景中，双眼自然睁开清亮有神、面带轻松自然微笑看向镜头，全程严格保持 <Picture 1> 中人物的真实五官脸型、发型、年轻肤质、服饰穿搭与身后原有环境 100% 不变；该主角在原地跟随节拍自然流畅地跳出与 <Video 1> 完全一致的手势变化、手臂摆动与身体律动舞蹈动作，完全忽略 <Video 1> 中的原有人物外貌、服装与背景。\", \"refs\": []}, \"segments\": [], \"gen\": {\"defaultFrameCount\": 141}, \"runSelectEnabled\": false, \"runSelection\": []}",
+        "高级采样",
+        6,
+        "euler",
+        "simple",
+        14.0,
+        3.0,
+        false,
+        false,
+        "性能",
+        true,
+        false,
+        false,
+        "raw",
+        "suite_05_smart_3view",
+        true,
+        ""
+      ],
+      "widgets_values_named": {
+        "task_type": "r2v — 参考主体生视频(Reference to Video)",
+        "global_prompt": "一镜到底固定机位高清实拍视频，全程严禁切镜头、严禁切换场景或中途换人。<Picture 1> 中的唯一主角始终站在 <Picture 1> 原有的真实环境背景中，双眼自然睁开清亮有神、面带轻松自然微笑看向镜头，全程严格保持 <Picture 1> 中人物的真实五官脸型、发型、年轻肤质、服饰穿搭与身后原有环境 100% 不变；该主角在原地跟随节拍自然流畅地跳出与 <Video 1> 完全一致的手势变化、手臂摆动与身体律动舞蹈动作，完全忽略 <Video 1> 中的原有人物外貌、服装与背景。",
+        "bd_grp_sample": "采样设置",
+        "cfg": 1.15,
+        "seed": 20261206,
+        "control_after_generate": "randomize",
+        "frame_rate": 24.0,
+        "width": 768,
+        "height": 768,
+        "ref_max_size": 768,
+        "total_frames": 141,
+        "timeline_data": "{\"version\": 5, \"editMode\": \"segment\", \"timelineMode\": \"prompt_batch\", \"totalFrames\": 141, \"frameRate\": 24.0, \"width\": 576, \"height\": 768, \"refMaxSize\": 768, \"liveTaePreview\": true, \"output\": {\"mode\": \"long_edge\", \"longEdge\": 768, \"width\": 576, \"height\": 768, \"maxExportFrames\": 0, \"exportMode\": \"all\", \"audioMode\": \"mute\", \"continuityEnabled\": true, \"continuityOverlapFrames\": 22}, \"videoClips\": [], \"video\": {\"fileName\": \"\", \"videoFile\": \"\", \"subfolder\": \"\", \"type\": \"input\", \"frames\": [], \"frameMap\": []}, \"global\": {\"taskType\": \"r2v — 参考主体生视频(Reference to Video)\", \"prompt\": \"一镜到底固定机位高清实拍视频，全程严禁切镜头、严禁切换场景或中途换人。<Picture 1> 中的唯一主角始终站在 <Picture 1> 原有的真实环境背景中，双眼自然睁开清亮有神、面带轻松自然微笑看向镜头，全程严格保持 <Picture 1> 中人物的真实五官脸型、发型、年轻肤质、服饰穿搭与身后原有环境 100% 不变；该主角在原地跟随节拍自然流畅地跳出与 <Video 1> 完全一致的手势变化、手臂摆动与身体律动舞蹈动作，完全忽略 <Video 1> 中的原有人物外貌、服装与背景。\", \"refs\": []}, \"segments\": [], \"gen\": {\"defaultFrameCount\": 141}, \"runSelectEnabled\": false, \"runSelection\": []}",
+        "bd_grp_advanced": "高级采样",
+        "steps": 6,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "shift_video": 14.0,
+        "shift_audio": 3.0,
+        "export_source_images": false,
+        "export_pre_face_refine": false,
+        "bd_grp_perf": "性能",
+        "clear_vram_between_segments": true,
+        "clear_vram_before_refine": false,
+        "clear_vram_before_face_refine": false,
+        "cache_frames_codec": "raw",
+        "cache_name": "suite_05_smart_3view",
+        "clear_vram_before_decode": true,
+        "minimax_director_ui": ""
+      }
+    },
+    {
+      "id": 15,
+      "type": "PreviewAny",
+      "pos": [
+        920.0,
+        10.0
+      ],
+      "size": [
+        900.0,
+        190.0
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 15,
+          "localized_name": "源"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [],
+          "localized_name": "字符串"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "title": "导演台分段执行报告",
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 16,
+      "type": "CreateVideo",
+      "pos": [
+        920.0,
+        260.0
+      ],
+      "size": [
+        280.0,
+        174.0
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 16,
+          "localized_name": "图像"
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 30,
+          "localized_name": "音频",
+          "shape": 7
+        },
+        {
+          "name": "fps",
+          "type": "FLOAT",
+          "link": 18,
+          "localized_name": "帧率",
+          "widget": {
+            "name": "fps"
+          }
+        },
+        {
+          "name": "bit_depth",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "bit_depth",
+          "shape": 7,
+          "widget": {
+            "name": "bit_depth"
+          }
+        },
+        {
+          "name": "color_space",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "color_space",
+          "shape": 7,
+          "widget": {
+            "name": "color_space"
+          }
+        },
+        {
+          "name": "chroma_subsampling",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "chroma_subsampling",
+          "shape": 7,
+          "widget": {
+            "name": "chroma_subsampling"
+          }
+        },
+        {
+          "name": "codec",
+          "type": "COMBO",
+          "link": null,
+          "localized_name": "codec",
+          "shape": 7,
+          "widget": {
+            "name": "codec"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            19
+          ],
+          "localized_name": "视频"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "title": "合成超清画面与同步音轨",
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": "auto",
+        "color_space": "sRGB",
+        "chroma_subsampling": "auto",
+        "codec": "none"
+      }
+    },
+    {
+      "id": 17,
+      "type": "SaveVideo",
+      "pos": [
+        1240.0,
+        260.0
+      ],
+      "size": [
+        580.0,
+        280.0
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 19,
+          "localized_name": "视频"
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "localized_name": "文件名前缀",
+          "widget": {
+            "name": "filename_prefix"
+          }
+        },
+        {
+          "name": "format",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "localized_name": "格式",
+          "widget": {
+            "name": "format"
+          }
+        },
+        {
+          "name": "format.codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "localized_name": "编解码器",
+          "widget": {
+            "name": "format.codec"
+          }
+        },
+        {
+          "name": "codec",
+          "type": "COMFY_DYNAMICCOMBO_V3",
+          "link": null,
+          "localized_name": "编码器",
+          "shape": 7,
+          "widget": {
+            "name": "codec"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "localized_name": "video"
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "title": "★ 5视频生成：多图三维锁脸最终超清成片（无损原声）",
+      "widgets_values": [
+        "video/5_MultiRef_HD_Final",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "video/5_MultiRef_HD_Final",
+        "format": "auto",
+        "format.codec": "auto",
+        "codec": "auto"
+      }
+    },
+    {
+      "id": 20,
+      "type": "SmartMultiImageUpload",
+      "pos": [
+        -2560.0,
+        180.0
+      ],
+      "size": [
+        480.0,
+        415.0
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "slot_count",
+          "type": "INT",
+          "widget": {
+            "name": "slot_count"
+          },
+          "link": null
+        },
+        {
+          "name": "media_json",
+          "type": "STRING",
+          "widget": {
+            "name": "media_json"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image_list",
+          "type": "MMX_IMAGE_LIST",
+          "links": [
+            24
+          ]
+        },
+        {
+          "name": "first_image",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "① 【二合一智能多图上传卡】自由选传 1~9 张人物正面/侧面/全身三维照片（点 + 可批量多选！）",
+      "properties": {
+        "Node name for S&R": "SmartMultiImageUpload"
+      },
+      "color": "#21423a",
+      "bgcolor": "#152b25",
+      "widgets_values": [
+        1,
+        "[\"\"]"
+      ],
+      "widgets_values_named": {
+        "slot_count": 1,
+        "media_json": "[\"dance_target_blue_denim_smile.png\"]"
+      }
+    },
+    {
+      "id": 21,
+      "type": "SmartMultiVideoUpload",
+      "pos": [
+        -2560.0,
+        650.0
+      ],
+      "size": [
+        480.0,
+        425.0
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "slot_count",
+          "type": "INT",
+          "widget": {
+            "name": "slot_count"
+          },
+          "link": null
+        },
+        {
+          "name": "target_megapixels",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_megapixels"
+          },
+          "link": null
+        },
+        {
+          "name": "media_json",
+          "type": "STRING",
+          "widget": {
+            "name": "media_json"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video_list",
+          "type": "MMX_VIDEO_LIST",
+          "links": [
+            27
+          ]
+        },
+        {
+          "name": "first_video_audio",
+          "type": "AUDIO",
+          "links": [
+            26
+          ]
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "② 【二合一智能多视频上传卡】选 0段=纯三维照片生视频；选 1~3段=参考动作视频！",
+      "properties": {
+        "Node name for S&R": "SmartMultiVideoUpload"
+      },
+      "color": "#38284e",
+      "bgcolor": "#241933",
+      "widgets_values": [
+        0,
+        0.25,
+        "[]"
+      ],
+      "widgets_values_named": {
+        "slot_count": 1,
+        "target_megapixels": 0.25,
+        "media_json": "[\"dance_ref_seg1_6.6s.mp4\"]"
+      }
+    },
+    {
+      "id": 24,
+      "type": "SmartOptionalAudioUpload",
+      "pos": [
+        -2560.0,
+        1110.0
+      ],
+      "size": [
+        480.0,
+        230.0
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "fallback_video_audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 26
+        },
+        {
+          "name": "slot_count",
+          "type": "INT",
+          "widget": {
+            "name": "slot_count"
+          },
+          "link": null
+        },
+        {
+          "name": "media_json",
+          "type": "STRING",
+          "widget": {
+            "name": "media_json"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "title": "③ 【二合一智能音频选择卡】默认 0首=自动提取参考视频原声；点 + 可上传自定义配乐替换！",
+      "properties": {
+        "Node name for S&R": "SmartOptionalAudioUpload"
+      },
+      "color": "#3f2e1e",
+      "bgcolor": "#291d12",
+      "widgets_values": [
+        0,
+        "[]"
+      ],
+      "widgets_values_named": {
+        "slot_count": 0,
+        "media_json": "[]"
+      }
+    },
+    {
+      "id": 25,
+      "type": "MiniMaxH3AutoDurationR2V",
+      "pos": [
+        -1980.0,
+        60.0
+      ],
+      "size": [
+        520.0,
+        560.0
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_list",
+          "shape": 7,
+          "type": "MMX_IMAGE_LIST",
+          "link": 24
+        },
+        {
+          "name": "video_list",
+          "shape": 7,
+          "type": "MMX_VIDEO_LIST",
+          "link": 27
+        },
+        {
+          "name": "ref_video_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "ref_audio_0",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 28
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "multi_video_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "multi_video_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "duration_mode",
+          "type": "COMBO",
+          "widget": {
+            "name": "duration_mode"
+          },
+          "link": null
+        },
+        {
+          "name": "target_total_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "target_total_sec"
+          },
+          "link": null
+        },
+        {
+          "name": "max_seg_sec",
+          "type": "FLOAT",
+          "widget": {
+            "name": "max_seg_sec"
+          },
+          "link": null
+        },
+        {
+          "name": "ref_image_size",
+          "type": "COMBO",
+          "widget": {
+            "name": "ref_image_size"
+          },
+          "link": null
+        },
+        {
+          "name": "seg2_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "seg2_prompt"
+          },
+          "link": null
+        },
+        {
+          "name": "seg3_prompt",
+          "shape": 7,
+          "type": "STRING",
+          "widget": {
+            "name": "seg3_prompt"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "groups",
+          "type": "MMX_DIR_GROUP",
+          "links": [
+            29
+          ]
+        },
+        {
+          "name": "synced_audio",
+          "type": "AUDIO",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "title": "④ 【正向提示词 & 自由总时长控制卡】可选跑满参考视频全长 或 指定任意秒数！",
+      "properties": {
+        "Node name for S&R": "MiniMaxH3AutoDurationR2V"
+      },
+      "color": "#1f472a",
+      "bgcolor": "#142e1b",
+      "widgets_values": [
+        "一镜到底固定机位高清实拍视频，全程严禁切镜头、严禁切换场景或中途换人。<Picture 1> 中的唯一主角始终站在 <Picture 1> 原有的真实环境背景中，双眼自然睁开清亮有神、面带轻松自然微笑看向镜头，全程严格保持 <Picture 1> 中人物的真实五官脸型、发型、年轻肤质、服饰穿搭与身后原有环境 100% 不变；该主角在原地跟随节拍自然流畅地跳出与 <Video 1> 完全一致的手势变化、手臂摆动与身体律动舞蹈动作，完全忽略 <Video 1> 中的原有人物外貌、服装与背景。",
+        "多段视频按顺序接力串联",
+        "自动跑满整条参考视频全长",
+        6.0,
+        5.9,
+        "1280",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "prompt": "一镜到底固定机位高清实拍视频，全程严禁切镜头、严禁切换场景或中途换人。<Picture 1> 中的唯一主角始终站在 <Picture 1> 原有的真实环境背景中，双眼自然睁开清亮有神、面带轻松自然微笑看向镜头，全程严格保持 <Picture 1> 中人物的真实五官脸型、发型、年轻肤质、服饰穿搭与身后原有环境 100% 不变；该主角在原地跟随节拍自然流畅地跳出与 <Video 1> 完全一致的手势变化、手臂摆动与身体律动舞蹈动作，完全忽略 <Video 1> 中的原有人物外貌、服装与背景。",
+        "multi_video_mode": "多段视频按顺序接力串联",
+        "duration_mode": "自动跑满整条参考视频全长",
+        "target_total_sec": 6.0,
+        "max_seg_sec": 5.9,
+        "ref_image_size": "1280",
+        "seg2_prompt": "",
+        "seg3_prompt": ""
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      9,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      9,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      10,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      11,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      6,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      12,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      12,
+      0,
+      13,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      8,
+      0,
+      13,
+      1,
+      "SIGMAS"
+    ],
+    [
+      9,
+      12,
+      0,
+      14,
+      0,
+      "MODEL"
+    ],
+    [
+      10,
+      4,
+      0,
+      14,
+      1,
+      "VAE"
+    ],
+    [
+      11,
+      5,
+      0,
+      14,
+      2,
+      "VAE"
+    ],
+    [
+      12,
+      3,
+      0,
+      14,
+      3,
+      "CLIP"
+    ],
+    [
+      13,
+      13,
+      0,
+      14,
+      8,
+      "MMX_DIR_REFINE"
+    ],
+    [
+      14,
+      7,
+      0,
+      14,
+      12,
+      "STRING"
+    ],
+    [
+      15,
+      14,
+      5,
+      15,
+      0,
+      "STRING"
+    ],
+    [
+      16,
+      14,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      18,
+      14,
+      2,
+      16,
+      2,
+      "FLOAT"
+    ],
+    [
+      19,
+      16,
+      0,
+      17,
+      0,
+      "VIDEO"
+    ],
+    [
+      24,
+      20,
+      0,
+      25,
+      0,
+      "MMX_IMAGE_LIST"
+    ],
+    [
+      26,
+      21,
+      1,
+      24,
+      0,
+      "AUDIO"
+    ],
+    [
+      27,
+      21,
+      0,
+      25,
+      1,
+      "MMX_VIDEO_LIST"
+    ],
+    [
+      28,
+      24,
+      0,
+      25,
+      3,
+      "AUDIO"
+    ],
+    [
+      29,
+      25,
+      0,
+      14,
+      5,
+      "MMX_DIR_GROUP"
+    ],
+    [
+      30,
+      25,
+      1,
+      16,
+      1,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "【第1步：在①选传 1~9 张人物三维多角度图 + 在②选传 0~3 段参考视频 + 正/负面提示词】",
+      "bounding": [
+        -2590,
+        -10,
+        1170,
+        1160
+      ],
+      "color": "#2a5b3f",
+      "font_size": 22,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.5,
+      "offset": [
+        2620,
+        540
+      ]
+    }
+  },
+  "version": 0.4
+}

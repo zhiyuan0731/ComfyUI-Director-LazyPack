@@ -1,0 +1,915 @@
+{
+  "id": "suite-2-qwen21-smart-gallery-faceswap",
+  "revision": 0,
+  "last_node_id": 15,
+  "last_link_id": 17,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        -1180.0,
+        -480.0
+      ],
+      "size": [
+        540.0,
+        900.0
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "★ 2图片编辑：人物高清换脸（自由传 2~9 张多角度人脸照）",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "color": "#22332b",
+      "bgcolor": "#16221c",
+      "widgets_values": [
+        "## ★ 2图片编辑：人物高清换脸（支持自由上传同一人的多角度人脸参考照！）\n- **标准换脸（默认展开 2 张）**：`图1 <image1>` 传目标身体场景图，`图2 <image2>` 传参考人脸正面照。\n- **多角度三维锁骨相换脸（点 `+` 或批量上传展开 3~5 张）**：继续导入同一人的侧面照 `<image3>`、半侧面照 `<image4>`，提示词写 `结合 <image2>、<image3> 中同一人物的面部五官与骨相替换 <image1> 人物面部`，大角度侧脸还原度拉满！\n"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "SmartMultiImageUpload",
+      "pos": [
+        -580.0,
+        -480.0
+      ],
+      "size": [
+        480.0,
+        415.0
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "slot_count",
+          "type": "INT",
+          "widget": {
+            "name": "slot_count"
+          },
+          "link": null
+        },
+        {
+          "name": "media_json",
+          "type": "STRING",
+          "widget": {
+            "name": "media_json"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image_list",
+          "type": "MMX_IMAGE_LIST",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "first_image",
+          "type": "IMAGE",
+          "links": [
+            2
+          ]
+        },
+        {
+          "name": "count",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "title": "① 【二合一智能多图上传卡】图1目标场景 + 图2~N多角度参考人脸（自由增删张数）",
+      "properties": {
+        "Node name for S&R": "SmartMultiImageUpload"
+      },
+      "color": "#21423a",
+      "bgcolor": "#152b25",
+      "widgets_values": [
+        1,
+        "[\"\"]"
+      ],
+      "widgets_values_named": {
+        "slot_count": 2,
+        "media_json": "[\"demo_scene_target.png\", \"demo_face_reference.png\"]"
+      }
+    },
+    {
+      "id": 3,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -580.0,
+        290.0
+      ],
+      "size": [
+        480.0,
+        185.0
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "② 【正向提示词】中文换脸指令（多张参考脸可写结合 <image2>、<image3>）",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "color": "#1f472a",
+      "bgcolor": "#142e1b",
+      "widgets_values": [
+        "将 <image1> 中人物的面部替换为 <image2> 中人物的真实面部五官、脸型与年轻自然肤质，自然匹配 <image1> 的头部角度与现场光线色调，严格保持 <image1> 原有的相机拍摄质感、发型轮廓、衣服穿搭、肢体姿态与背景环境完全不变。"
+      ],
+      "widgets_values_named": {
+        "value": "将 <image1> 中人物的面部替换为 <image2> 中人物的真实面部五官、脸型与年轻自然肤质，自然匹配 <image1> 的头部角度与现场光线色调，严格保持 <image1> 原有的相机拍摄质感、发型轮廓、衣服穿搭、肢体姿态与背景环境完全不变。"
+      }
+    },
+    {
+      "id": 15,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -580.0,
+        520.0
+      ],
+      "size": [
+        480.0,
+        155.0
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "value",
+          "type": "STRING",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "title": "③ 【负面提示词】防假脸/防显老/防拼接色差（CFG=1.5 生效）",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "color": "#4a2328",
+      "bgcolor": "#33181b",
+      "widgets_values": [
+        "换脸拼接边缘痕迹，肤色断层不均，AI塑料假脸，显老皱纹，深法令纹，油腻高反差HDR滤镜，五官错位变形，斗鸡眼，大小眼，眼神呆滞，多手多指，模糊重影，文字水印LOGO"
+      ],
+      "widgets_values_named": {
+        "value": "换脸拼接边缘痕迹，肤色断层不均，AI塑料假脸，显老皱纹，深法令纹，油腻高反差HDR滤镜，五官错位变形，斗鸡眼，大小眼，眼神呆滞，多手多指，模糊重影，文字水印LOGO"
+      }
+    },
+    {
+      "id": 6,
+      "type": "UNETLoader",
+      "pos": [
+        -20.0,
+        -480.0
+      ],
+      "size": [
+        440.0,
+        90.0
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "unet_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "unet_name"
+          },
+          "link": null
+        },
+        {
+          "name": "weight_dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "weight_dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "1. 加载 Qwen-Image-2.1 满血未量化 BF16 主模型",
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "qwen_image_2.1_bf16.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "qwen_image_2.1_bf16.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 7,
+      "type": "QwenImage21Cache",
+      "pos": [
+        -20.0,
+        -350.0
+      ],
+      "size": [
+        440.0,
+        92.0
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        },
+        {
+          "name": "dtype",
+          "type": "COMBO",
+          "widget": {
+            "name": "dtype"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "2. 原图前缀 KV 无损缓存锁（锁死原相机直闪画风/年轻肤质/防串光）",
+      "properties": {
+        "Node name for S&R": "QwenImage21Cache"
+      },
+      "widgets_values": [
+        "auto",
+        "default"
+      ],
+      "widgets_values_named": {
+        "device": "auto",
+        "dtype": "default"
+      }
+    },
+    {
+      "id": 8,
+      "type": "CLIPLoader",
+      "pos": [
+        -20.0,
+        -215.0
+      ],
+      "size": [
+        440.0,
+        118.0
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "clip_name"
+          },
+          "link": null
+        },
+        {
+          "name": "type",
+          "type": "COMBO",
+          "widget": {
+            "name": "type"
+          },
+          "link": null
+        },
+        {
+          "name": "device",
+          "type": "COMBO",
+          "shape": 7,
+          "widget": {
+            "name": "device"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "3. 加载 Qwen3-VL 8B 原生中文多模态编码器",
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_8b_int8_convrot.safetensors",
+        "qwen_image",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      }
+    },
+    {
+      "id": 9,
+      "type": "VAELoader",
+      "pos": [
+        -20.0,
+        -55.0
+      ],
+      "size": [
+        440.0,
+        64.0
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "vae_name"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            9,
+            10
+          ]
+        }
+      ],
+      "title": "4. 加载 Qwen-Image-2.1 BF16 原生超清 VAE",
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_2.1_vae_bf16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+      }
+    },
+    {
+      "id": 10,
+      "type": "QwenImage21SmartEncode",
+      "pos": [
+        480.0,
+        -480.0
+      ],
+      "size": [
+        440.0,
+        260.0
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 8
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 9
+        },
+        {
+          "name": "image_list",
+          "shape": 7,
+          "type": "MMX_IMAGE_LIST",
+          "link": 1
+        },
+        {
+          "name": "single_image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 3
+        },
+        {
+          "name": "negative_prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "negative_prompt"
+          },
+          "link": 17
+        },
+        {
+          "name": "resolution",
+          "type": "INT",
+          "widget": {
+            "name": "resolution"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            11
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            12
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "title": "5. 智能 1~9 图正负词编码（支持 <image1>~<image9> · 1024/1280 超清）",
+      "properties": {
+        "Node name for S&R": "QwenImage21SmartEncode"
+      },
+      "color": "#233626",
+      "bgcolor": "#18261a",
+      "widgets_values": [
+        "",
+        "",
+        1024
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "negative_prompt": "",
+        "resolution": 1024
+      }
+    },
+    {
+      "id": 11,
+      "type": "KSampler",
+      "pos": [
+        980.0,
+        -480.0
+      ],
+      "size": [
+        340.0,
+        270.0
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 7
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 11
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 12
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 13
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "title": "6. 原画风采样器（28步 · CFG=1.5 激活负面词且不显老）",
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        20261206,
+        "randomize",
+        28,
+        1.5,
+        "euler",
+        "simple",
+        1.0
+      ],
+      "widgets_values_named": {
+        "seed": 20261206,
+        "control_after_generate": "randomize",
+        "steps": 28,
+        "cfg": 1.5,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0
+      }
+    },
+    {
+      "id": 12,
+      "type": "VAEDecode",
+      "pos": [
+        980.0,
+        -150.0
+      ],
+      "size": [
+        260.0,
+        64.0
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 14
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15,
+            16
+          ]
+        }
+      ],
+      "title": "解码超清原画风成片",
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 13,
+      "type": "SaveImage",
+      "pos": [
+        1380.0,
+        -480.0
+      ],
+      "size": [
+        540.0,
+        720.0
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "★ 2人物换脸成片（可拖进 3升4K 或 4/5生成视频）",
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "2_Qwen21_FaceSwap/FaceSwap"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "2_Qwen21_FaceSwap/FaceSwap"
+      }
+    },
+    {
+      "id": 14,
+      "type": "ImageCompare",
+      "pos": [
+        1960.0,
+        -480.0
+      ],
+      "size": [
+        560.0,
+        720.0
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_a",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "image_b",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "name": "compare_view",
+          "type": "IMAGE_COMPARE",
+          "widget": {
+            "name": "compare_view"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "title": "左右拖动滑块对比（左：原图1 | 右：Qwen-2.1 精修成片）",
+      "properties": {
+        "Node name for S&R": "ImageCompare"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "compare_view": ""
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      10,
+      2,
+      "MMX_IMAGE_LIST"
+    ],
+    [
+      2,
+      2,
+      1,
+      14,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      0,
+      10,
+      4,
+      "STRING"
+    ],
+    [
+      17,
+      15,
+      0,
+      10,
+      5,
+      "STRING"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      7,
+      0,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      8,
+      8,
+      0,
+      10,
+      0,
+      "CLIP"
+    ],
+    [
+      9,
+      9,
+      0,
+      10,
+      1,
+      "VAE"
+    ],
+    [
+      10,
+      9,
+      0,
+      12,
+      1,
+      "VAE"
+    ],
+    [
+      11,
+      10,
+      0,
+      11,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      12,
+      10,
+      1,
+      11,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      13,
+      10,
+      2,
+      11,
+      3,
+      "LATENT"
+    ],
+    [
+      14,
+      11,
+      0,
+      12,
+      0,
+      "LATENT"
+    ],
+    [
+      15,
+      12,
+      0,
+      13,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      12,
+      0,
+      14,
+      1,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "【第1步：在①号智能卡里自由选要传几张图 (1~9张) 或点 + 批量上传 + 正/负面中文词】",
+      "bounding": [
+        -610,
+        -550,
+        540,
+        1270
+      ],
+      "color": "#2a5b3f",
+      "font_size": 22,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6,
+      "offset": [
+        1220,
+        540
+      ]
+    }
+  },
+  "version": 0.4
+}
